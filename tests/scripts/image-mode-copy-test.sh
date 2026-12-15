@@ -10,7 +10,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-docker build -t "${IMAGE_TAG}" .
+docker build --build-arg "ALPINE_VERSION=$(cat alpine-version.txt)" -t "${IMAGE_TAG}" .
 
 mkdir -p "${TMP_DIR}/terraform/module_a" "${TMP_DIR}/terraform/module_b"
 

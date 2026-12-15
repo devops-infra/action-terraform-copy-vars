@@ -28,7 +28,7 @@ variable "region" {
 }
 EOF
 
-docker build -t "${IMAGE_TAG}" .
+docker build --build-arg "ALPINE_VERSION=$(cat alpine-version.txt)" -t "${IMAGE_TAG}" .
 
 docker run --rm \
   -e INPUT_DIRS_WITH_MODULES=terraform \

@@ -1,4 +1,7 @@
-FROM alpine:3.24.1
+# check=skip=InvalidDefaultArgInFrom
+
+ARG ALPINE_VERSION
+FROM alpine:${ALPINE_VERSION}
 
 # Copy all needed files
 COPY terraform-copy-vars.py entrypoint.sh /
